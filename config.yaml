@@ -1,0 +1,40 @@
+# mini-SOAR System Configuration files
+
+weights:
+  rule_score_weight: 0.7
+  anomaly_score_weight: 0.3
+
+scoring:
+  privileged_user_penalty: 25
+  high_event_count_threshold: 100
+  high_event_count_penalty: 20
+  auth_related_penalty: 30
+  internal_ip_bonus: -15
+  out_of_business_hours_penalty: 15
+  vip_user_penalty: 35
+
+thresholds:
+  medium_priority_min: 40
+  high_priority_min: 75
+
+business_hours:
+  start: "08:00"
+  end: "18:00"
+
+network:
+  internal_ranges:
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.0.0/16"
+
+vip_users:
+  - "ceo"
+  - "cfo"
+  - "cto_admin"
+
+mitre_mappings:
+  "Failed Login Spike": "T1110 - Brute Force"
+  "Privilege Escalation Attempt": "T1068 - Exploitation for Privilege Escalation"
+  "Data Exfiltration": "T1048 - Exfiltration Over Alternative Protocol"
+  "Malware Beaconing": "T1071 - Application Layer Protocol"
+  "Suspicious Process Execution": "T1059 - Command and Scripting Interpreter"
